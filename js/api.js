@@ -11,7 +11,7 @@ const getData = async () => {
 };
 
 const sendData = async (body) => {
-  const response = await fetch(BASE_URL, {
+  const response = await fetch(`${BASE_URL}/`, {
     method: 'POST',
     body
   });

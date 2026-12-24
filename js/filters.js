@@ -2,7 +2,6 @@
 import { renderGallery } from './gallery.js';
 
 const filtersContainer = document.querySelector('.img-filters');
-const defaultFilter = document.querySelector('#filter-default');
 const randomFilter = document.querySelector('#filter-random');
 const discussedFilter = document.querySelector('#filter-discussed');
 

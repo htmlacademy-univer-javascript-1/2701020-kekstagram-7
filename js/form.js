@@ -26,20 +26,17 @@ let previewUrl = null;
 let isResetting = false;
 const initialPreviewSrc = previewImage.getAttribute('src');
 
-// Создаём экземпляр Pristine
 const pristine = new Pristine(uploadForm, {
   classTo: 'img-upload__field-wrapper',
   errorTextParent: 'img-upload__field-wrapper',
   errorTextClass: 'pristine-error'
 });
 
-// Проверяем количество хештегов
 const validateHashtagsCount = (value) => {
   const hashtags = value.trim().split(/\s+/).filter(Boolean);
   return hashtags.length <= MAX_HASHTAGS_COUNT;
 };
 
-// Проверяем правильность каждого хештега
 const validateHashtags = (value) => {
   const hashtags = value.trim().split(/\s+/).filter(Boolean);
 
@@ -49,18 +46,15 @@ const validateHashtags = (value) => {
   ));
 };
 
-// Проверяем отсутствие повторяющихся хештегов
 const validateUniqueHashtags = (value) => {
   const hashtags = value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   return new Set(hashtags).size === hashtags.length;
 };
 
-// Проверяем длину комментария
 const validateComment = (value) => (
   value.length <= MAX_COMMENT_LENGTH
 );
 
-// Добавляем проверки Pristine
 pristine.addValidator(
   hashtagsInput,
   validateHashtagsCount,
@@ -85,7 +79,6 @@ pristine.addValidator(
   'Комментарий не должен превышать 140 символов'
 );
 
-// Загружаем выбранную фотографию
 const showPreview = () => {
   const file = uploadInput.files[0];
 
@@ -106,7 +99,6 @@ const showPreview = () => {
   });
 };
 
-// Сбрасываем предварительный просмотр
 const resetPreview = () => {
   previewImage.setAttribute('src', initialPreviewSrc);
 
@@ -120,7 +112,6 @@ const resetPreview = () => {
   }
 };
 
-// Открываем форму
 const openUploadForm = () => {
   if (!uploadInput.files.length || isSubmitting) {
     return;
@@ -134,7 +125,6 @@ const openUploadForm = () => {
   document.addEventListener('keydown', onDocumentKeydown);
 };
 
-// Закрываем форму
 const closeUploadForm = () => {
   uploadOverlay.classList.add('hidden');
   document.body.classList.remove('modal-open');
@@ -152,7 +142,6 @@ const closeUploadForm = () => {
   document.removeEventListener('keydown', onDocumentKeydown);
 };
 
-// Показываем сообщение об успехе или ошибке
 const showMessage = (type) => {
   const template = type === 'success' ? successTemplate : errorTemplate;
 
@@ -191,7 +180,6 @@ const showMessage = (type) => {
   document.addEventListener('keydown', onMessageKeydown);
 };
 
-// Закрытие формы по Escape
 function onDocumentKeydown(evt) {
   if (evt.key !== 'Escape') {
     return;
@@ -216,10 +204,8 @@ function onDocumentKeydown(evt) {
   closeUploadForm();
 }
 
-// Открываем форму после выбора фотографии
 uploadInput.addEventListener('change', openUploadForm);
 
-// Закрываем форму по кнопке
 uploadForm.addEventListener('reset', (evt) => {
   if (isResetting) {
     return;
@@ -232,7 +218,6 @@ uploadForm.addEventListener('reset', (evt) => {
   }
 });
 
-// Отправляем форму на сервер
 uploadForm.addEventListener('submit', async (evt) => {
   evt.preventDefault();
 

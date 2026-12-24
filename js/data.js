@@ -1,6 +1,5 @@
 import { getRandomNumber, getRandomArrayElement } from './util.js';
 
-// Описания фотографий
 const descriptions = [
   'Отличный день!',
   'Красивый вид',
@@ -10,7 +9,6 @@ const descriptions = [
   'Путешествие продолжается',
 ];
 
-// Имена комментаторов
 const names = [
   'Артём',
   'Мария',
@@ -21,7 +19,6 @@ const names = [
   'Максим',
 ];
 
-// Тексты комментариев
 const messages = [
   'Всё отлично!',
   'В целом всё неплохо. Но не всё.',
@@ -31,10 +28,8 @@ const messages = [
   'Лица у людей на фотке перекошены, как будто их избивают. Как можно было поймать такой неудачный момент?!',
 ];
 
-// Счётчик идентификаторов комментариев
 let commentId = 1;
 
-// Создание одного комментария
 const createComment = () => {
   const firstMessage = getRandomArrayElement(messages);
   const secondMessage = getRandomArrayElement(messages);
@@ -51,14 +46,12 @@ const createComment = () => {
   };
 };
 
-// Создание массива комментариев
 const createComments = () => {
   const commentsCount = getRandomNumber(0, 30);
 
   return Array.from({ length: commentsCount }, createComment);
 };
 
-// Создание массива фотографий
 const photos = Array.from({ length: 25 }, (_, index) => ({
   id: index + 1,
   url: `photos/${index + 1}.jpg`,
