@@ -1,4 +1,4 @@
-const BASE_URL = 'https://29.javascript.htmlacademy.pro/kekstagram';
+const BASE_URL = 'https://32.javascript.htmlacademy.pro/kekstagram';
 
 const getData = async () => {
   const response = await fetch(`${BASE_URL}/data`);
