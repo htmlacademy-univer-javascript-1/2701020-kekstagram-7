@@ -1,3 +1,4 @@
+import { sendData } from './api.js';
 
 import { resetScale } from './scale.js';
 import { resetEffects } from './effects.js';
@@ -5,7 +6,6 @@ import { resetEffects } from './effects.js';
 const uploadForm = document.querySelector('.img-upload__form');
 const uploadInput = document.querySelector('.img-upload__input');
 const uploadOverlay = document.querySelector('.img-upload__overlay');
-const uploadCancel = document.querySelector('.img-upload__cancel');
 const submitButton = document.querySelector('.img-upload__submit');
 
 const hashtagsInput = document.querySelector('.text__hashtags');
@@ -23,6 +23,8 @@ const MAX_COMMENT_LENGTH = 140;
 
 let isSubmitting = false;
 let previewUrl = null;
+let isResetting = false;
+const initialPreviewSrc = previewImage.getAttribute('src');
 
 // Создаём экземпляр Pristine
 const pristine = new Pristine(uploadForm, {
@@ -106,7 +108,7 @@ const showPreview = () => {
 
 // Сбрасываем предварительный просмотр
 const resetPreview = () => {
-  previewImage.removeAttribute('src');
+  previewImage.setAttribute('src', initialPreviewSrc);
 
   effectPreviews.forEach((effectPreview) => {
     effectPreview.style.backgroundImage = '';
@@ -137,7 +139,9 @@ const closeUploadForm = () => {
   uploadOverlay.classList.add('hidden');
   document.body.classList.remove('modal-open');
 
+  isResetting = true;
   uploadForm.reset();
+  isResetting = false;
   uploadInput.value = '';
 
   pristine.reset();
@@ -216,7 +220,13 @@ function onDocumentKeydown(evt) {
 uploadInput.addEventListener('change', openUploadForm);
 
 // Закрываем форму по кнопке
-uploadCancel.addEventListener('click', () => {
+uploadForm.addEventListener('reset', (evt) => {
+  if (isResetting) {
+    return;
+  }
+
+  evt.preventDefault();
+
   if (!isSubmitting) {
     closeUploadForm();
   }
@@ -232,23 +242,18 @@ uploadForm.addEventListener('submit', async (evt) => {
 
   isSubmitting = true;
   submitButton.disabled = true;
+  submitButton.textContent = 'Публикую...';
 
   try {
-    const response = await fetch(uploadForm.action, {
-      method: 'POST',
-      body: new FormData(uploadForm)
-    });
-
-    if (!response.ok) {
-      throw new Error('Не удалось отправить фотографию');
-    }
+    await sendData(new FormData(uploadForm));
 
     closeUploadForm();
     showMessage('success');
-  } catch {
+  } catch (error) {
     showMessage('error');
   } finally {
     isSubmitting = false;
     submitButton.disabled = false;
+    submitButton.textContent = 'Опубликовать';
   }
 });
