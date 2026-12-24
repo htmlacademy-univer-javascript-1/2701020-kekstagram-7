@@ -1,4 +1,4 @@
-// Находим элементы страницы
+
 const bigPicture = document.querySelector('.big-picture');
 const bigPictureImage = bigPicture.querySelector('.big-picture__img img');
 const likesCount = bigPicture.querySelector('.likes-count');
@@ -52,7 +52,8 @@ const renderComments = () => {
 
   shownCommentsCount += commentsToShow.length;
 
-  commentCount.textContent = `${shownCommentsCount} из ${currentComments.length} комментариев`;
+  commentCount.textContent =
+    `${shownCommentsCount} из ${currentComments.length} комментариев`;
 
   if (shownCommentsCount >= currentComments.length) {
     commentsLoader.classList.add('hidden');
@@ -67,11 +68,16 @@ const closeBigPicture = () => {
   document.body.classList.remove('modal-open');
 
   document.removeEventListener('keydown', onDocumentKeydown);
+
+  commentsList.innerHTML = '';
+  shownCommentsCount = 0;
+  currentComments = [];
 };
 
 // Закрытие по клавише Escape
 function onDocumentKeydown(evt) {
   if (evt.key === 'Escape') {
+    evt.preventDefault();
     closeBigPicture();
   }
 }
@@ -88,26 +94,22 @@ const openBigPicture = (photo) => {
   commentsCount.textContent = photo.comments.length;
   socialCaption.textContent = photo.description;
 
-  // Подготавливаем комментарии
   currentComments = photo.comments;
   shownCommentsCount = 0;
 
-  // Очищаем старые комментарии
   commentsList.innerHTML = '';
 
-  // Показываем счётчик
   commentCount.classList.remove('hidden');
 
-  // Показываем первую порцию комментариев
   renderComments();
 
   document.addEventListener('keydown', onDocumentKeydown);
 };
 
-// Загружаем следующие комментарии по нажатию
+// Загружаем следующие комментарии
 commentsLoader.addEventListener('click', renderComments);
 
-// Закрытие по крестику
+// Закрываем по кнопке
 closeButton.addEventListener('click', closeBigPicture);
 
 export { openBigPicture };
