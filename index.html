@@ -7,7 +7,7 @@
 
   <link rel="stylesheet" href="css/normalize.css">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="node_modules/nouislider/dist/nouislider.min.css">
+  <link rel="stylesheet" href="vendor/nouislider/nouislider.min.css">
 
   <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
 
@@ -16,8 +16,6 @@
 
 <body>
   <main>
-
-    <!-- Фильтрация изображений -->
     <section class="img-filters img-filters--inactive container">
       <h2 class="img-filters__title visually-hidden">Фильтр фотографий</h2>
 
@@ -25,22 +23,18 @@
         <button type="button" class="img-filters__button img-filters__button--active" id="filter-default">
           По умолчанию
         </button>
-
         <button type="button" class="img-filters__button" id="filter-random">
           Случайные
         </button>
-
         <button type="button" class="img-filters__button" id="filter-discussed">
           Обсуждаемые
         </button>
       </form>
     </section>
 
-    <!-- Галерея фотографий -->
     <section class="pictures container">
       <h2 class="pictures__title visually-hidden">Фотографии других пользователей</h2>
 
-      <!-- Загрузка фотографии -->
       <section class="img-upload">
         <div class="img-upload__wrapper">
           <h2 class="img-upload__title visually-hidden">Загрузка фотографии</h2>
@@ -53,8 +47,6 @@
             enctype="multipart/form-data"
             autocomplete="off"
           >
-
-            <!-- Выбор файла -->
             <fieldset class="img-upload__start">
               <input
                 type="file"
@@ -70,13 +62,10 @@
               </label>
             </fieldset>
 
-            <!-- Редактор фотографии -->
             <div class="img-upload__overlay hidden">
               <div class="img-upload__wrapper">
-
                 <div class="img-upload__preview-container">
 
-                  <!-- Масштаб -->
                   <fieldset class="img-upload__scale scale">
                     <button
                       type="button"
@@ -102,7 +91,6 @@
                     </button>
                   </fieldset>
 
-                  <!-- Превью фотографии -->
                   <div class="img-upload__preview">
                     <img
                       src="img/upload-default-image.jpg"
@@ -110,7 +98,6 @@
                     >
                   </div>
 
-                  <!-- Интенсивность эффекта -->
                   <fieldset class="img-upload__effect-level effect-level hidden">
                     <input
                       class="effect-level__value"
@@ -123,7 +110,6 @@
                     <div class="effect-level__slider"></div>
                   </fieldset>
 
-                  <!-- Закрытие редактора -->
                   <button
                     type="reset"
                     class="img-upload__cancel cancel"
@@ -131,13 +117,10 @@
                   >
                     Закрыть
                   </button>
-
                 </div>
 
-                <!-- Эффекты -->
                 <fieldset class="img-upload__effects effects">
                   <ul class="effects__list">
-
                     <li class="effects__item">
                       <input
                         type="radio"
@@ -147,7 +130,6 @@
                         value="none"
                         checked
                       >
-
                       <label for="effect-none" class="effects__label">
                         <span class="effects__preview effects__preview--none">
                           Превью фото без эффекта
@@ -164,7 +146,6 @@
                         id="effect-chrome"
                         value="chrome"
                       >
-
                       <label for="effect-chrome" class="effects__label">
                         <span class="effects__preview effects__preview--chrome">
                           Превью эффекта Хром
@@ -181,7 +162,6 @@
                         id="effect-sepia"
                         value="sepia"
                       >
-
                       <label for="effect-sepia" class="effects__label">
                         <span class="effects__preview effects__preview--sepia">
                           Превью эффекта Сепия
@@ -198,7 +178,6 @@
                         id="effect-marvin"
                         value="marvin"
                       >
-
                       <label for="effect-marvin" class="effects__label">
                         <span class="effects__preview effects__preview--marvin">
                           Превью эффекта Марвин
@@ -215,7 +194,6 @@
                         id="effect-phobos"
                         value="phobos"
                       >
-
                       <label for="effect-phobos" class="effects__label">
                         <span class="effects__preview effects__preview--phobos">
                           Превью эффекта Фобос
@@ -232,7 +210,6 @@
                         id="effect-heat"
                         value="heat"
                       >
-
                       <label for="effect-heat" class="effects__label">
                         <span class="effects__preview effects__preview--heat">
                           Превью эффекта Зной
@@ -240,13 +217,10 @@
                         Зной
                       </label>
                     </li>
-
                   </ul>
                 </fieldset>
 
-                <!-- Хештеги и комментарий -->
                 <fieldset class="img-upload__text text">
-
                   <div class="img-upload__field-wrapper">
                     <input
                       type="text"
@@ -264,10 +238,8 @@
                       maxlength="140"
                     ></textarea>
                   </div>
-
                 </fieldset>
 
-                <!-- Отправка фотографии -->
                 <button
                   type="submit"
                   class="img-upload__submit"
@@ -275,23 +247,17 @@
                 >
                   Опубликовать
                 </button>
-
               </div>
             </div>
           </form>
         </div>
       </section>
-
-      <!-- Здесь появятся фотографии с сервера -->
-
     </section>
 
-    <!-- Просмотр большой фотографии -->
     <section class="big-picture overlay hidden">
       <h2 class="big-picture__title visually-hidden">Просмотр фотографии</h2>
 
       <div class="big-picture__preview">
-
         <div class="big-picture__img">
           <img
             src="img/logo-background-3.jpg"
@@ -302,7 +268,6 @@
         </div>
 
         <div class="big-picture__social social">
-
           <div class="social__header">
             <img
               class="social__picture"
@@ -319,14 +284,11 @@
             </p>
           </div>
 
-          <!-- Количество комментариев -->
           <div class="social__comment-count">
             5 из <span class="comments-count">125</span> комментариев
           </div>
 
-          <!-- Список комментариев -->
           <ul class="social__comments">
-
             <li class="social__comment">
               <img
                 class="social__picture"
@@ -335,29 +297,12 @@
                 width="35"
                 height="35"
               >
-
               <p class="social__text">
                 Мега фото! Просто обалдеть. Как вам так удалось?
               </p>
             </li>
-
-            <li class="social__comment">
-              <img
-                class="social__picture"
-                src="img/avatar-3.svg"
-                alt="Аватар комментатора фотографии"
-                width="35"
-                height="35"
-              >
-
-              <p class="social__text">
-                Да это фоташоп!!!!!!!!
-              </p>
-            </li>
-
           </ul>
 
-          <!-- Загрузка дополнительных комментариев -->
           <button
             type="button"
             class="social__comments-loader comments-loader"
@@ -365,7 +310,6 @@
             Загрузить еще
           </button>
 
-          <!-- Форма комментария -->
           <div class="social__footer">
             <img
               class="social__picture"
@@ -381,18 +325,12 @@
               placeholder="Ваш комментарий..."
             >
 
-            <button
-              type="button"
-              class="social__footer-btn"
-              name="button"
-            >
+            <button type="button" class="social__footer-btn" name="button">
               Отправить
             </button>
           </div>
-
         </div>
 
-        <!-- Закрытие просмотра -->
         <button
           type="reset"
           class="big-picture__cancel cancel"
@@ -400,16 +338,12 @@
         >
           Закрыть
         </button>
-
       </div>
     </section>
-
   </main>
 
-  <!-- Подвал -->
   <footer class="page-footer container">
     <div class="page-footer__wrapper">
-
       <div class="page-footer__copyright copyright">
         <a
           class="copyright__link copyright__link--image"
@@ -443,7 +377,6 @@
             Twitter
           </a>
         </li>
-
         <li>
           <a
             href="https://vk.com/htmlacademy"
@@ -453,11 +386,9 @@
           </a>
         </li>
       </ul>
-
     </div>
   </footer>
 
-  <!-- Шаблон миниатюры -->
   <template id="picture">
     <a href="#" class="picture">
       <img
@@ -467,7 +398,6 @@
         height="182"
         alt="Случайная фотография"
       >
-
       <p class="picture__info">
         <span class="picture__comments"></span>
         <span class="picture__likes"></span>
@@ -475,12 +405,10 @@
     </a>
   </template>
 
-  <!-- Сообщение об ошибке -->
   <template id="error">
     <section class="error">
       <div class="error__inner">
         <h2 class="error__title">Ошибка загрузки файла</h2>
-
         <button type="button" class="error__button">
           Загрузить другой файл
         </button>
@@ -488,12 +416,10 @@
     </section>
   </template>
 
-  <!-- Сообщение об успехе -->
   <template id="success">
     <section class="success">
       <div class="success__inner">
         <h2 class="success__title">Изображение успешно загружено</h2>
-
         <button type="button" class="success__button">
           Круто!
         </button>
@@ -501,20 +427,15 @@
     </section>
   </template>
 
-  <!-- Экран загрузки -->
   <template id="messages">
     <div class="img-upload__message img-upload__message--loading">
       Загружаем...
     </div>
   </template>
 
-  <!-- Библиотеки -->
   <script src="node_modules/pristinejs/dist/pristine.js"></script>
-  <script src="node_modules/nouislider/dist/nouislider.min.js"></script>
-
-  <!-- Основной JavaScript -->
+  <script src="vendor/nouislider/nouislider.min.js"></script>
   <script type="module" src="js/main.js"></script>
   <script src="js/functions.js"></script>
-
 </body>
 </html>

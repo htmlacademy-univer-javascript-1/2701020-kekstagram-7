@@ -58,18 +58,16 @@ const EFFECTS = {
 
 let currentEffect = 'none';
 
-// Создаём слайдер
 noUiSlider.create(effectLevelSlider, {
   range: {
     min: 0,
-    max: 100
+    max: 1
   },
-  start: 100,
-  step: 1,
+  start: 1,
+  step: 0.1,
   connect: 'lower'
 });
 
-// Применяем эффект к фотографии
 const applyEffect = () => {
   const effect = EFFECTS[currentEffect];
   const value = Number(effectLevelSlider.noUiSlider.get());
@@ -81,20 +79,10 @@ const applyEffect = () => {
     return;
   }
 
-  let filterValue = value;
-
-  if (currentEffect === 'marvin') {
-    filterValue = `${value}%`;
-  }
-
-  if (currentEffect === 'phobos') {
-    filterValue = `${value}px`;
-  }
-
+  const filterValue = `${value}${effect.unit}`;
   previewImage.style.filter = `${effect.style}(${filterValue})`;
 };
 
-// Меняем эффект
 const onEffectChange = (evt) => {
   if (!evt.target.matches('.effects__radio')) {
     return;
@@ -109,9 +97,10 @@ const onEffectChange = (evt) => {
       min: effect.min,
       max: effect.max
     },
-    step: effect.step,
-    start: effect.start
+    step: effect.step
   });
+
+  effectLevelSlider.noUiSlider.set(effect.start);
 
   if (currentEffect === 'none') {
     effectLevel.classList.add('hidden');
@@ -122,23 +111,14 @@ const onEffectChange = (evt) => {
   applyEffect();
 };
 
-// Изменяем интенсивность слайдером
-effectLevelSlider.noUiSlider.on('update', () => {
-  applyEffect();
-});
+effectLevelSlider.noUiSlider.on('update', applyEffect);
 
-// Слушаем выбор эффекта
 effectsList.addEventListener('change', onEffectChange);
 
-// Сбрасываем эффект
 const resetEffects = () => {
   currentEffect = 'none';
 
-  const originalEffect = document.querySelector('#effect-none');
-
-  if (originalEffect) {
-    originalEffect.checked = true;
-  }
+  document.querySelector('#effect-none').checked = true;
 
   effectLevel.classList.add('hidden');
 
@@ -147,9 +127,10 @@ const resetEffects = () => {
       min: 0,
       max: 1
     },
-    step: 0.1,
-    start: 1
+    step: 0.1
   });
+
+  effectLevelSlider.noUiSlider.set(1);
 
   previewImage.style.filter = '';
   effectLevelValue.value = 100;
