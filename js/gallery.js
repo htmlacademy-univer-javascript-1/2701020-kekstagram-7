@@ -1,7 +1,5 @@
-
-import { renderThumbnails } from './thumbnails.js';
+import { renderThumbnails, picturesContainer, getThumbnailIndex } from './thumbnails.js';
 import { openBigPicture } from './big-picture.js';
-
 import { getData } from './api.js';
 
 const ALERT_SHOW_TIME = 5000;
@@ -45,9 +43,7 @@ const loadPhotos = async () => {
   }
 };
 
-const picturesContainer = document.querySelector('.pictures');
-
-picturesContainer.addEventListener('click', (evt) => {
+const onPicturesContainerClick = (evt) => {
   const picture = evt.target.closest('.picture');
 
   if (!picture) {
@@ -56,15 +52,14 @@ picturesContainer.addEventListener('click', (evt) => {
 
   evt.preventDefault();
 
-  const pictures = Array.from(picturesContainer.querySelectorAll('.picture'));
-  const pictureIndex = pictures.indexOf(picture);
-  const photo = currentPhotos[pictureIndex];
+  const photo = currentPhotos[getThumbnailIndex(picture)];
 
   if (photo) {
     openBigPicture(photo);
   }
-});
+};
 
+picturesContainer.addEventListener('click', onPicturesContainerClick);
 loadPhotos();
 
 export { renderGallery };

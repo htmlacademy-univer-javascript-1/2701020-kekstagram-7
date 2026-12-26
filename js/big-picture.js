@@ -1,3 +1,6 @@
+import { isEscapeKey } from './util.js';
+
+const COMMENTS_PER_PORTION = 5;
 
 const bigPicture = document.querySelector('.big-picture');
 const bigPictureImage = bigPicture.querySelector('.big-picture__img img');
@@ -9,8 +12,6 @@ const socialCaption = bigPicture.querySelector('.social__caption');
 const closeButton = bigPicture.querySelector('.big-picture__cancel');
 const commentCount = bigPicture.querySelector('.social__comment-count');
 const commentsLoader = bigPicture.querySelector('.comments-loader');
-
-const COMMENTS_PER_PORTION = 5;
 
 let shownCommentsCount = 0;
 let currentComments = [];
@@ -73,7 +74,7 @@ const closeBigPicture = () => {
 };
 
 function onDocumentKeydown(evt) {
-  if (evt.key === 'Escape') {
+  if (isEscapeKey(evt)) {
     evt.preventDefault();
     closeBigPicture();
   }
@@ -102,8 +103,10 @@ const openBigPicture = (photo) => {
   document.addEventListener('keydown', onDocumentKeydown);
 };
 
-commentsLoader.addEventListener('click', renderComments);
+const onCommentsLoaderClick = () => renderComments();
+const onCloseButtonClick = () => closeBigPicture();
 
-closeButton.addEventListener('click', closeBigPicture);
+commentsLoader.addEventListener('click', onCommentsLoaderClick);
+closeButton.addEventListener('click', onCloseButtonClick);
 
 export { openBigPicture };

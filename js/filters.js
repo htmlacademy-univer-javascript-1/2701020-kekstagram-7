@@ -1,12 +1,10 @@
-
 import { renderGallery } from './gallery.js';
-
-const filtersContainer = document.querySelector('.img-filters');
-const randomFilter = document.querySelector('#filter-random');
-const discussedFilter = document.querySelector('#filter-discussed');
 
 const RANDOM_PHOTOS_COUNT = 10;
 const RERENDER_DELAY = 500;
+
+const filtersContainer = document.querySelector('.img-filters');
+const filterButtons = filtersContainer.querySelectorAll('.img-filters__button');
 
 let photos = [];
 let timeoutId = null;
@@ -24,25 +22,25 @@ const getRandomPhotos = (data) => {
   return shuffledPhotos.slice(0, RANDOM_PHOTOS_COUNT);
 };
 
-const getDiscussedPhotos = (data) => (
-  data.slice().sort((a, b) => b.comments.length - a.comments.length)
+const getDiscussedPhotos = (data) => data.slice().sort((a, b) =>
+  b.comments.length - a.comments.length
 );
 
 const setActiveButton = (activeButton) => {
-  filtersContainer.querySelectorAll('.img-filters__button').forEach((button) => {
+  filterButtons.forEach((button) => {
     button.classList.remove('img-filters__button--active');
   });
 
   activeButton.classList.add('img-filters__button--active');
 };
 
-const applyFilter = (filter) => {
-  if (filter === 'random') {
+const onFilterTimeout = (filterId) => {
+  if (filterId === 'filter-random') {
     renderGallery(getRandomPhotos(photos));
     return;
   }
 
-  if (filter === 'discussed') {
+  if (filterId === 'filter-discussed') {
     renderGallery(getDiscussedPhotos(photos));
     return;
   }
@@ -61,21 +59,13 @@ const onFilterClick = (evt) => {
 
   clearTimeout(timeoutId);
 
-  timeoutId = setTimeout(() => {
-    if (button === randomFilter) {
-      applyFilter('random');
-    } else if (button === discussedFilter) {
-      applyFilter('discussed');
-    } else {
-      applyFilter('default');
-    }
-  }, RERENDER_DELAY);
+  timeoutId = setTimeout(onFilterTimeout, RERENDER_DELAY, button.id);
 };
 
-document.addEventListener('photosloaded', (evt) => {
+const onPhotosLoaded = (evt) => {
   photos = evt.detail.photos;
-
   filtersContainer.classList.remove('img-filters--inactive');
-
   filtersContainer.addEventListener('click', onFilterClick);
-});
+};
+
+document.addEventListener('photosloaded', onPhotosLoaded);
