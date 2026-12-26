@@ -1,34 +1,33 @@
-
-const scaleSmaller = document.querySelector('.scale__control--smaller');
-const scaleBigger = document.querySelector('.scale__control--bigger');
-const scaleValue = document.querySelector('.scale__control--value');
-const previewImage = document.querySelector('.img-upload__preview img');
+import { uploadForm, previewImage } from './upload.js';
 
 const SCALE_STEP = 25;
 const SCALE_MIN = 25;
 const SCALE_MAX = 100;
 const SCALE_DEFAULT = 100;
 
+const scaleSmaller = uploadForm.querySelector('.scale__control--smaller');
+const scaleBigger = uploadForm.querySelector('.scale__control--bigger');
+const scaleValue = uploadForm.querySelector('.scale__control--value');
+
 const changeScale = (value) => {
   scaleValue.value = `${value}%`;
   previewImage.style.transform = `scale(${value / 100})`;
 };
 
-scaleSmaller.addEventListener('click', () => {
+const onScaleSmallerClick = () => {
   const currentScale = parseInt(scaleValue.value, 10);
-  const newScale = Math.max(currentScale - SCALE_STEP, SCALE_MIN);
-  changeScale(newScale);
-});
-
-scaleBigger.addEventListener('click', () => {
-  const currentScale = parseInt(scaleValue.value, 10);
-  const newScale = Math.min(currentScale + SCALE_STEP, SCALE_MAX);
-  changeScale(newScale);
-});
-
-const resetScale = () => {
-  changeScale(SCALE_DEFAULT);
+  changeScale(Math.max(currentScale - SCALE_STEP, SCALE_MIN));
 };
+
+const onScaleBiggerClick = () => {
+  const currentScale = parseInt(scaleValue.value, 10);
+  changeScale(Math.min(currentScale + SCALE_STEP, SCALE_MAX));
+};
+
+const resetScale = () => changeScale(SCALE_DEFAULT);
+
+scaleSmaller.addEventListener('click', onScaleSmallerClick);
+scaleBigger.addEventListener('click', onScaleBiggerClick);
 
 resetScale();
 

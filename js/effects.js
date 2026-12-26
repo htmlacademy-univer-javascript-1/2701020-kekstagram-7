@@ -1,9 +1,4 @@
-
-const effectLevel = document.querySelector('.effect-level');
-const effectLevelSlider = document.querySelector('.effect-level__slider');
-const effectLevelValue = document.querySelector('.effect-level__value');
-const previewImage = document.querySelector('.img-upload__preview img');
-const effectsList = document.querySelector('.effects__list');
+import { uploadForm, previewImage } from './upload.js';
 
 const EFFECTS = {
   none: {
@@ -56,6 +51,13 @@ const EFFECTS = {
   }
 };
 
+const effectLevel = uploadForm.querySelector('.effect-level');
+const effectLevelSlider = uploadForm.querySelector('.effect-level__slider');
+const effectLevelValue = uploadForm.querySelector('.effect-level__value');
+const effectsList = uploadForm.querySelector('.effects__list');
+
+const originalEffect = effectsList.querySelector('#effect-none');
+
 let currentEffect = 'none';
 
 noUiSlider.create(effectLevelSlider, {
@@ -68,7 +70,7 @@ noUiSlider.create(effectLevelSlider, {
   connect: 'lower'
 });
 
-const applyEffect = () => {
+const onEffectLevelSliderUpdate = () => {
   const effect = EFFECTS[currentEffect];
   const value = Number(effectLevelSlider.noUiSlider.get());
 
@@ -83,7 +85,7 @@ const applyEffect = () => {
   previewImage.style.filter = `${effect.style}(${filterValue})`;
 };
 
-const onEffectChange = (evt) => {
+const onEffectsListChange = (evt) => {
   if (!evt.target.matches('.effects__radio')) {
     return;
   }
@@ -107,18 +109,16 @@ const onEffectChange = (evt) => {
   } else {
     effectLevel.classList.remove('hidden');
   }
-
-  applyEffect();
 };
 
-effectLevelSlider.noUiSlider.on('update', applyEffect);
+effectLevelSlider.noUiSlider.on('update', onEffectLevelSliderUpdate);
 
-effectsList.addEventListener('change', onEffectChange);
+effectsList.addEventListener('change', onEffectsListChange);
 
 const resetEffects = () => {
   currentEffect = 'none';
 
-  document.querySelector('#effect-none').checked = true;
+  originalEffect.checked = true;
 
   effectLevel.classList.add('hidden');
 

@@ -1,20 +1,21 @@
+import { isEscapeKey } from './util.js';
+
+const COMMENTS_PER_PORTION = 5;
 
 const bigPicture = document.querySelector('.big-picture');
 const bigPictureImage = bigPicture.querySelector('.big-picture__img img');
 const likesCount = bigPicture.querySelector('.likes-count');
-const commentsCount = bigPicture.querySelector('.comments-count');
+const commentsCount = bigPicture.querySelector('.social__comment-total-count');
+const shownCount = bigPicture.querySelector('.social__comment-shown-count');
 const commentsList = bigPicture.querySelector('.social__comments');
 const socialCaption = bigPicture.querySelector('.social__caption');
 const closeButton = bigPicture.querySelector('.big-picture__cancel');
 const commentCount = bigPicture.querySelector('.social__comment-count');
 const commentsLoader = bigPicture.querySelector('.comments-loader');
 
-const COMMENTS_PER_PORTION = 5;
-
 let shownCommentsCount = 0;
 let currentComments = [];
 
-// Создаём один комментарий
 const createComment = (comment) => {
   const commentElement = document.createElement('li');
   commentElement.classList.add('social__comment');
@@ -35,7 +36,6 @@ const createComment = (comment) => {
   return commentElement;
 };
 
-// Показываем следующую порцию комментариев
 const renderComments = () => {
   const commentsToShow = currentComments.slice(
     shownCommentsCount,
@@ -52,8 +52,8 @@ const renderComments = () => {
 
   shownCommentsCount += commentsToShow.length;
 
-  commentCount.textContent =
-    `${shownCommentsCount} из ${currentComments.length} комментариев`;
+  shownCount.textContent = shownCommentsCount;
+  commentsCount.textContent = currentComments.length;
 
   if (shownCommentsCount >= currentComments.length) {
     commentsLoader.classList.add('hidden');
@@ -62,7 +62,6 @@ const renderComments = () => {
   }
 };
 
-// Закрываем большое изображение
 const closeBigPicture = () => {
   bigPicture.classList.add('hidden');
   document.body.classList.remove('modal-open');
@@ -74,15 +73,13 @@ const closeBigPicture = () => {
   currentComments = [];
 };
 
-// Закрытие по клавише Escape
 function onDocumentKeydown(evt) {
-  if (evt.key === 'Escape') {
+  if (isEscapeKey(evt)) {
     evt.preventDefault();
     closeBigPicture();
   }
 }
 
-// Открываем большое изображение
 const openBigPicture = (photo) => {
   bigPicture.classList.remove('hidden');
   document.body.classList.add('modal-open');
@@ -106,10 +103,10 @@ const openBigPicture = (photo) => {
   document.addEventListener('keydown', onDocumentKeydown);
 };
 
-// Загружаем следующие комментарии
-commentsLoader.addEventListener('click', renderComments);
+const onCommentsLoaderClick = () => renderComments();
+const onCloseButtonClick = () => closeBigPicture();
 
-// Закрываем по кнопке
-closeButton.addEventListener('click', closeBigPicture);
+commentsLoader.addEventListener('click', onCommentsLoaderClick);
+closeButton.addEventListener('click', onCloseButtonClick);
 
 export { openBigPicture };

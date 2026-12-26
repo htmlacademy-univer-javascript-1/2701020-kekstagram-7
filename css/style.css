@@ -1187,15 +1187,15 @@ main {
 .error,
 .success {
   position: fixed;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-
-  left: 0;
   top: 0;
   right: 0;
   bottom: 0;
-  z-index: 1;
+  left: 0;
+  z-index: 4;
+
+  display: flex;
+  padding: 16px;
+  overflow: auto;
 
   background-color: rgba(0, 0, 0, 0.8);
 }
@@ -1206,7 +1206,8 @@ main {
   width: 600px;
   padding: 50px 20px;
   padding-top: 150px;
-  margin-top: 200px;
+  max-width: 100%;
+  margin: auto;
 
   display: flex;
   flex-direction: column;

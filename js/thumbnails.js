@@ -1,12 +1,10 @@
-
-const pictureTemplate = document.querySelector('#picture');
+const pictureTemplate = document.querySelector('#picture').content.querySelector('.picture');
 const picturesContainer = document.querySelector('.pictures');
 
-const createThumbnail = (photo) => {
-  const pictureElement = pictureTemplate.content
-    .querySelector('.picture')
-    .cloneNode(true);
+let thumbnails = [];
 
+const createThumbnail = (photo) => {
+  const pictureElement = pictureTemplate.cloneNode(true);
   const image = pictureElement.querySelector('.picture__img');
 
   image.src = photo.url;
@@ -19,17 +17,11 @@ const createThumbnail = (photo) => {
 };
 
 const renderThumbnails = (photos) => {
-  picturesContainer.querySelectorAll('.picture').forEach((picture) => {
-    picture.remove();
-  });
-
-  const fragment = document.createDocumentFragment();
-
-  photos.forEach((photo) => {
-    fragment.append(createThumbnail(photo));
-  });
-
-  picturesContainer.append(fragment);
+  thumbnails.forEach((thumbnail) => thumbnail.remove());
+  thumbnails = photos.map(createThumbnail);
+  picturesContainer.append(...thumbnails);
 };
 
-export { renderThumbnails };
+const getThumbnailIndex = (thumbnail) => thumbnails.indexOf(thumbnail);
+
+export { renderThumbnails, picturesContainer, getThumbnailIndex };
